@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <title>Obra 4D | Sequência Construtiva e Interferências | Soares Serviços</title>
+  <meta name="description" content="Planejamento 4D de obras: veja a sequência construtiva etapa por etapa, quantitativos acumulados e detecção de interferências entre estrutura e instalações antes de ir para o canteiro.">
+  <meta property="og:title" content="Obra 4D | Soares Serviços">
+  <meta property="og:description" content="Sequência construtiva 4D e detecção de interferências antes da obra começar.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.soaresservicos.com.br/obra-4d.html">
+  <meta property="og:image" content="https://www.soaresservicos.com.br/assets/logo.png">
+  <link rel="canonical" href="https://www.soaresservicos.com.br/obra-4d.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+
+  <style>
+    .hero4d {
+      padding: 70px 6% 40px;
+      background: radial-gradient(circle at 85% 20%, rgba(201,146,42,.14) 0%, transparent 45%), var(--gradient-navy);
+      color: var(--white);
+    }
+    .hero4d h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.05; max-width: 820px;
+    }
+    .hero4d h1 em { font-style: normal; color: var(--accent); }
+    .hero4d p { max-width: 720px; margin-top: 1rem; font-size: 1.1rem; opacity: .9; }
+
+    /* ===== VIEWER ===== */
+    .viewer-wrap { padding: 28px 4% 10px; }
+    .viewer {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 300px;
+      grid-template-rows: auto 1fr auto;
+      background: #f4f1ea;
+      border: 1px solid #d9d2c4;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      min-height: 640px;
+    }
+    .v-top {
+      grid-column: 1 / -1;
+      display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between;
+      padding: .7rem 1rem; border-bottom: 1px solid #ddd5c6; background: #faf8f3;
+    }
+    .v-title { font-family: 'Barlow Condensed', sans-serif; color: var(--primary); line-height: 1.1; }
+    .v-title b { font-size: 1.35rem; font-weight: 800; letter-spacing: .5px; }
+    .v-title small { display: block; font-size: .78rem; letter-spacing: 2px; color: #8a7d66; text-transform: uppercase; }
+    .v-tools { display: flex; flex-wrap: wrap; gap: .35rem; }
+    .chip {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: .9rem; letter-spacing: .5px;
+      border: 1px solid #cdbfa6; background: #fff; color: #5a4b33; border-radius: 30px;
+      padding: .3rem .8rem; cursor: pointer; transition: .15s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .v-canvas { position: relative; min-height: 440px; min-width: 0; overflow: hidden; }
+    .v-top, .v-bottom, .v-side { min-width: 0; }
+    .v-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .tag-floating {
+      position: absolute; pointer-events: none; transform: translate(-50%, -130%);
+      background: #e03131; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: .85rem; padding: .25rem .6rem; border-radius: 6px; white-space: nowrap; display: none;
+      box-shadow: 0 6px 16px rgba(224,49,49,.35);
+    }
+    .tag-floating::after {
+      content: ''; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%);
+      border: 6px solid transparent; border-bottom: 0; border-top-color: #e03131;
+    }
+    .v-stamp {
+      position: absolute; left: 14px; top: 12px; font-family: 'Barlow Condensed', sans-serif;
+      background: rgba(255,255,255,.85); border: 1px solid #d9d2c4; border-radius: 8px; padding: .45rem .7rem;
+      color: #5a4b33; font-size: .82rem; line-height: 1.25; pointer-events: none;
+    }
+    .v-stamp b { color: var(--primary); font-size: 1rem; }
+    .section-ctrl {
+      position: absolute; right: 14px; top: 12px; display: none; align-items: center; gap: .4rem;
+      background: rgba(255,255,255,.9); border: 1px solid #d9d2c4; border-radius: 8px; padding: .35rem .6rem;
+      font-family: 'Barlow Condensed', sans-serif; color: #5a4b33; font-size: .85rem;
+    }
+    .section-ctrl.show { display: flex; }
+
+    .v-side {
+      grid-row: 2 / 4; grid-column: 2;
+      border-left: 1px solid #ddd5c6; background: #faf8f3; padding: 1rem; overflow-y: auto;
+      font-size: .92rem; color: #4a3f2d;
+    }
+    .side-h {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1.5px; font-size: .85rem;
+      color: #8a7d66; text-transform: uppercase; margin: .2rem 0 .5rem; border-bottom: 1px solid #e3dccd; padding-bottom: .3rem;
+    }
+    .stage-now { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stage-desc { margin: .3rem 0 .7rem; font-size: .88rem; }
+    .bar { height: 6px; background: #e8e1d2; border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--gradient-gold); }
+    .kv { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px dashed #e3dccd; }
+    .kv b { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; color: var(--primary); }
+    .clash-list { list-style: none; margin-top: .3rem; }
+    .clash-list li {
+      background: #fff0f0; border: 1px solid #f3b4b4; border-left: 4px solid #e03131; border-radius: 8px;
+      padding: .5rem .6rem; margin-bottom: .5rem; font-size: .85rem; cursor: pointer;
+    }
+    .clash-list li b { color: #c92a2a; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; }
+    .ok-note { font-size: .85rem; color: #2b8a3e; background: #ebfbee; border: 1px solid #b2f2bb; border-radius: 8px; padding: .5rem .6rem; }
+    .legend { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; font-size: .82rem; margin-top: .3rem; }
+    .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
+
+    .v-bottom { grid-column: 1; border-top: 1px solid #ddd5c6; background: #faf8f3; padding: .7rem 1rem .9rem; }
+    .player { display: flex; align-items: center; gap: .7rem; }
+    .pbtn {
+      width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--primary); color: #fff;
+      font-size: 1rem; cursor: pointer; flex-shrink: 0;
+    }
+    .pbtn.alt { background: #fff; color: var(--primary); border: 1px solid #cdbfa6; width: 34px; height: 34px; font-size: .85rem; }
+    .ptime { white-space: nowrap; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: #5a4b33; min-width: 104px; font-size: .95rem; }
+    input[type=range] { flex: 1; accent-color: var(--accent); }
+    .speed { font-family: 'Barlow Condensed', sans-serif; }
+    .stages { display: flex; gap: .45rem; overflow-x: auto; padding-top: .7rem; scrollbar-width: thin; }
+    .scard {
+      flex: 0 0 118px; background: #fff; border: 1px solid #ddd5c6; border-radius: 10px; padding: .45rem .55rem;
+      cursor: pointer; transition: .15s; position: relative;
+    }
+    .scard:hover { border-color: var(--accent); }
+    .scard.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(201,146,42,.35); }
+    .scard.done { background: #fbf6ea; }
+    .scard .n { font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; color: #8a7d66; letter-spacing: 1px; }
+    .scard .t { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--primary); font-size: .98rem; line-height: 1.1; }
+    .scard .d { font-size: .75rem; color: #8a7d66; }
+    .scard .flag {
+      position: absolute; top: 6px; right: 6px; background: #e03131; color: #fff; font-size: .68rem;
+      font-weight: 700; border-radius: 4px; padding: 0 .3rem; display: none;
+    }
+
+    /* ===== CONTEÚDO ===== */
+    .info { padding: 60px 6%; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+    .info-card { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-soft); border-top: 4px solid var(--accent); }
+    .info-card h3 { font-family: 'Barlow Condensed', sans-serif; color: var(--primary); font-size: 1.4rem; margin-bottom: .4rem; }
+    .cta4d { background: var(--gradient-navy); color: #fff; padding: 60px 6%; text-align: center; }
+    .cta4d h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; }
+    .cta4d p { max-width: 640px; margin: .8rem auto 1.6rem; opacity: .9; }
+    .note { font-size: .82rem; color: #8a7d66; margin-top: .6rem; padding: 0 4%; }
+
+    @media (max-width: 900px) {
+      .viewer { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 60vh auto auto; min-height: 0; }
+      .viewer-wrap { padding: 20px 3% 10px; }
+      .ptime { min-width: 0; font-size: .85rem; }
+      .v-canvas { min-height: 0; }
+      .v-side { grid-row: 4; grid-column: 1; border-left: none; border-top: 1px solid #ddd5c6; }
+      .v-bottom { grid-row: 3; }
+      .v-stamp { font-size: .72rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">
+      <a href="index.html"><img src="assets/logo.png" alt="Soares Serviços Consultoria e locação"></a>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="index.html">Início</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="obra-4d.html" class="active">Obra 4D</a>
+      <a href="servicos.html#ead">Cursos EAD</a>
+      <a href="contato.html">Contato</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero4d">
+      <div class="hero-eyebrow">Planejamento 4D · BIM</div>
+      <h1>Encontre a interferência <em>antes</em> do primeiro dia de obra.</h1>
+      <p>Simulamos a sequência construtiva do seu empreendimento etapa por etapa: fundação, estrutura, vedação e instalações. Você vê o cronograma acontecendo, acompanha os quantitativos e identifica conflitos entre projetos ainda no escritório, quando corrigir custa pouco.</p>
+    </section>
+
+    <div class="viewer-wrap">
+      <div class="viewer" id="viewer">
+        <div class="v-top">
+          <div class="v-title">
+            <b>EDIFÍCIO RESIDENCIAL — SEQUÊNCIA 4D</b>
+            <small>Estrutura em concreto armado · 8 pavimentos · ordem de execução</small>
+          </div>
+          <div class="v-tools">
+            <button class="chip on" data-tool="rotate">Girar</button>
+            <button class="chip" data-tool="section">Corte</button>
+            <button class="chip" data-tool="ghost">Fantasma</button>
+            <button class="chip on" data-tool="crane">Grua</button>
+            <button class="chip" data-tool="top">Planta</button>
+            <button class="chip" data-tool="reset">Vista 3D</button>
+          </div>
+        </div>
+
+        <div class="v-canvas" id="canvas-wrap">
+          <div class="v-stamp">
+            <b>Prancha 4D-01</b><br>
+            Escala gráfica · Cotas em metros<br>
+            <span id="stamp-day">Dia 0 de 300</span>
+          </div>
+          <div class="section-ctrl" id="section-ctrl">
+            Corte A-A <input type="range" id="section-pos" min="-11" max="11" step="0.1" value="1">
+          </div>
+          <div class="tag-floating" id="clash-tag">⚠ Interferência</div>
+        </div>
+
+        <aside class="v-side">
+          <div class="side-h">Etapa em execução</div>
+          <div class="stage-now" id="stage-now">—</div>
+          <div class="stage-desc" id="stage-desc"></div>
+          <div class="bar"><i id="stage-bar"></i></div>
+
+          <div class="side-h">Quantitativos acumulados</div>
+          <div class="kv"><span>Concreto</span><b id="q-conc">0 m³</b></div>
+          <div class="kv"><span>Aço (estimado)</span><b id="q-aco">0 kg</b></div>
+          <div class="kv"><span>Fôrmas / lajes</span><b id="q-laje">0 m²</b></div>
+          <div class="kv"><span>Vedação</span><b id="q-ved">0 m²</b></div>
+          <div class="kv" style="margin-bottom:1rem"><span>Peças executadas</span><b id="q-pecas">0</b></div>
+
+          <div class="side-h">Interferências</div>
+          <div id="clash-box"><div class="ok-note">Nenhuma interferência até esta etapa.</div></div>
+
+          <div class="side-h" style="margin-top:1rem">Legenda</div>
+          <div class="legend">
+            <span style="--c:#9c8f7a">Fundação</span>
+            <span style="--c:#cfc8bc">Estrutura</span>
+            <span style="--c:#e9e2d6">Alvenaria</span>
+            <span style="--c:#9fc3d9">Esquadrias</span>
+            <span style="--c:#2f7fc1">Hidráulica</span>
+            <span style="--c:#C9922A">Em execução</span>
+          </div>
+        </aside>
+
+        <div class="v-bottom">
+          <div class="player">
+            <button class="pbtn alt" id="btn-restart" title="Reiniciar">⏮</button>
+            <button class="pbtn" id="btn-play" title="Reproduzir">❚❚</button>
+            <span class="ptime" id="ptime">00:00 / 00:30</span>
+            <input type="range" id="timeline" min="0" max="1000" value="0" aria-label="Linha do tempo">
+            <button class="chip speed" id="btn-speed">1×</button>
+          </div>
+          <div class="stages" id="stages"></div>
+        </div>
+      </div>
+      <p class="note">Modelo demonstrativo. Quantitativos são estimativas ilustrativas, não substituem o orçamento do projeto real.</p>
+    </div>
+
+    <section class="info">
+      <span class="section-tag">Como funciona</span>
+      <h2 class="section-title">Do projeto ao canteiro, sem surpresa.</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>1. Modelagem</h3>
+          <p>Reunimos os projetos (arquitetura, estrutura, hidrossanitário, elétrico, PPCI) em um modelo único e compatibilizado.</p>
+        </div>
+        <div class="info-card">
+          <h3>2. Sequência 4D</h3>
+          <p>Ligamos cada elemento ao cronograma. A obra é montada na tela na mesma ordem em que será executada no canteiro.</p>
+        </div>
+        <div class="info-card">
+          <h3>3. Interferências</h3>
+          <p>Cruzamos as disciplinas e apontamos conflitos como tubulação passando por viga, shaft obstruído ou furo não previsto.</p>
+        </div>
+        <div class="info-card">
+          <h3>4. Quantitativos</h3>
+          <p>Concreto, aço, fôrmas e vedação acumulados por etapa para apoiar a compra de materiais e a medição da obra.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta4d">
+      <h2>Quer ver a sua obra assim?</h2>
+      <p>Envie os projetos do seu empreendimento e receba uma análise de compatibilização e a sequência construtiva 4D.</p>
+      <a class="btn-primary" target="_blank" rel="noopener noreferrer"
+         href="https://wa.me/5562982736369?text=Ol%C3%A1%2C%20vi%20a%20simula%C3%A7%C3%A3o%20Obra%204D%20no%20site%20e%20gostaria%20de%20uma%20proposta%20de%20compatibiliza%C3%A7%C3%A3o%20e%20planejamento%204D.">
+        Solicitar proposta
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer-main">
+    <div class="footer-top">
+      <address style="font-style:normal;">
+        <h4 style="font-family:'Barlow Condensed',sans-serif; color:var(--accent);">SOARES SERVIÇOS CONSULTORIA E LOCAÇÃO</h4>
+        <p style="opacity:0.85;">Soares Serviços Consultoria e Locação LTDA</p>
+        <p style="opacity:0.85;">CNPJ 38.570.390/0001-08</p>
+      </address>
+      <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
+        <a href="https://wa.me/5562982736369" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
+        <a href="mailto:comercial@soaresservicos.com.br" class="footer-link">Comercial</a>
+        <a href="cliente.html" class="footer-link">Área do Cliente</a>
+        <a href="profissional.html" class="footer-link">Área do Profissional</a>
+      </div>
+    </div>
+    <p class="footer-copyright">&copy; 2026 Soares Serviços Consultoria e Locação. Todos os direitos reservados.</p>
+  </footer>
+
+  <script type="importmap">
+  { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+
+  <script type="module">
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+  /* ================= CONFIG ================= */
+  const NX = 4, NZ = 3, BAY = 5, FLOORS = 8, H = 3;
+  const X0 = -NX * BAY / 2, Z0 = -NZ * BAY / 2;
+  const TOTAL_DAYS = 300;
+
+  const STAGES = [
+    { n: '01', t: 'Fundações',        d: 'Blocos sobre estacas e vigas baldrame.' },
+    { n: '02', t: 'Térreo',           d: 'Pilares, vigas e laje do 1º pavimento.' },
+    { n: '03', t: 'Pav. 2 e 3',       d: 'Estrutura em ciclo de laje a cada 12 dias.' },
+    { n: '04', t: 'Pav. 4 e 5',       d: 'Estrutura dos pavimentos intermediários.' },
+    { n: '05', t: 'Pav. 6 a 8',       d: 'Estrutura dos pavimentos superiores e laje de cobertura.' },
+    { n: '06', t: 'Cobertura',        d: 'Platibanda, casa de máquinas e reservatório superior.' },
+    { n: '07', t: 'Vedação',          d: 'Alvenaria de vedação e esquadrias, de baixo para cima.' },
+    { n: '08', t: 'Instalações',      d: 'Prumadas e ramais hidráulicos com verificação de interferências.' },
+  ];
+  const floorStage = k => k === 0 ? 1 : k <= 2 ? 2 : k <= 4 ? 3 : 4;
+
+  /* ================= CENA ================= */
+  const wrap = document.getElementById('canvas-wrap');
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  wrap.prepend(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#f4f1ea');
+  scene.fog = new THREE.Fog('#f4f1ea', 110, 220);
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 500);
+  const HOME = { pos: new THREE.Vector3(46, 34, 52), target: new THREE.Vector3(0, 10, 0) };
+  camera.position.copy(HOME.pos);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.copy(HOME.target);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.6;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.minDistance = 15; controls.maxDistance = 160;
+
+  scene.add(new THREE.HemisphereLight('#ffffff', '#cbbd9f', 1.1));
+  const sun = new THREE.DirectionalLight('#fff6e6', 1.6);
+  sun.position.set(30, 50, 20);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 140 });
+  scene.add(sun);
+
+  // Terreno
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: '#ebe5d8', roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -1.02; ground.receiveShadow = true;
+  scene.add(ground);
+  const grid = new THREE.GridHelper(80, 40, '#c9bda5', '#ddd4c2');
+  grid.position.y = -1.0; scene.add(grid);
+  const lot = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(36, 0.01, 28)), new THREE.LineBasicMaterial({ color: '#C9922A' }));
+  lot.position.y = -0.99; scene.add(lot);
+
+  /* ================= MATERIAIS ================= */
+  const mk = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, metalness: 0, ...o });
+  const MAT = {
+    fund: mk('#9c8f7a'), estr: mk('#cfc8bc'), laje: mk('#d8d2c6'), wall: mk('#e9e2d6'),
+    glass: mk('#9fc3d9', { transparent: true, opacity: .55, roughness: .2, metalness: .1 }),
+    pipe: mk('#2f7fc1', { roughness: .4 }), clash: mk('#e03131', { emissive: '#7a0000', roughness: .4 }),
+    roof: mk('#bfb6a6'), active: mk('#C9922A', { emissive: '#5a3c00' }),
+  };
+  const ghostable = ['fund', 'estr', 'laje', 'wall', 'glass', 'roof'];
+  ghostable.forEach(k => MAT[k].userData.baseOpacity = MAT[k].opacity);
+  const EDGE = new THREE.LineBasicMaterial({ color: '#3d362b', transparent: true, opacity: .28 });
+
+  /* ================= PEÇAS ================= */
+  const parts = [];
+  const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+  const boxEdges = new THREE.EdgesGeometry(boxGeo);
+
+  function addBox(stage, mat, cx, cy, cz, sx, sy, sz, meta = {}) {
+    const m = new THREE.Mesh(boxGeo, MAT[mat]);
+    m.scale.set(sx, sy, sz);
+    m.position.set(cx, cy, cz);
+    m.castShadow = m.receiveShadow = mat !== 'glass';
+    const e = new THREE.LineSegments(boxEdges, EDGE);
+    m.add(e);
+    m.visible = false;
+    scene.add(m);
+    const vol = sx * sy * sz;
+    parts.push({ mesh: m, stage, mat, y: cy, vol, sx, sy, sz, ...meta });
+    return parts[parts.length - 1];
+  }
+  function addPipe(stage, a, b, r, meta = {}) {
+    const dir = new THREE.Vector3().subVectors(b, a);
+    const len = dir.length();
+    const geo = new THREE.CylinderGeometry(r, r, len, 12);
+    const m = new THREE.Mesh(geo, MAT.pipe);
+    m.position.copy(a).add(b).multiplyScalar(.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    m.castShadow = true; m.visible = false;
+    scene.add(m);
+    const box = new THREE.Box3().setFromCenterAndSize(m.position.clone(),
+      new THREE.Vector3(Math.abs(dir.x) + 2 * r, Math.abs(dir.y) + 2 * r, Math.abs(dir.z) + 2 * r));
+    parts.push({ mesh: m, stage, mat: 'pipe', y: m.position.y, vol: 0, box, pipe: true, ...meta });
+    return parts[parts.length - 1];
+  }
+
+  const gx = i => X0 + i * BAY, gz = j => Z0 + j * BAY;
+
+  // Etapa 0 — fundações
+  for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++)
+    addBox(0, 'fund', gx(i), -0.5, gz(j), 1.4, 1.0, 1.4, { kind: 'bloco' });
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i < NX; i++)
+    addBox(0, 'fund', gx(i) + BAY / 2, -0.2, gz(j), BAY - 1.4, 0.4, 0.25, { kind: 'baldrame' });
+  for (let i = 0; i <= NX; i++) for (let j = 0; j < NZ; j++)
+    addBox(0, 'fund', gx(i), -0.2, gz(j) + BAY / 2, 0.25, 0.4, BAY - 1.4, { kind: 'baldrame' });
+
+  // Estrutura por pavimento
+  const beams = [];
+  for (let k = 0; k < FLOORS; k++) {
+    const s = floorStage(k), y0 = k * H, top = (k + 1) * H;
+    for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++)
+      addBox(s, 'estr', gx(i), y0 + H / 2, gz(j), 0.3, H, 0.5, { kind: 'pilar' });
+    for (let j = 0; j <= NZ; j++) for (let i = 0; i < NX; i++) {
+      const p = addBox(s, 'estr', gx(i) + BAY / 2, top - 0.25, gz(j), BAY - 0.3, 0.5, 0.2, { kind: 'viga', name: `V-${k + 1}${String(j * NX + i + 1).padStart(2, '0')}` });
+      beams.push(p);
+    }
+    for (let i = 0; i <= NX; i++) for (let j = 0; j < NZ; j++) {
+      const p = addBox(s, 'estr', gx(i), top - 0.25, gz(j) + BAY / 2, 0.2, 0.5, BAY - 0.5, { kind: 'viga', name: `V-${k + 1}${String(20 + i * NZ + j + 1)}` });
+      beams.push(p);
+    }
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++)
+      addBox(s, 'laje', gx(i) + BAY / 2, top - 0.06, gz(j) + BAY / 2, BAY - 0.2, 0.12, BAY - 0.2, { kind: 'laje', area: (BAY - 0.2) ** 2 });
+  }
+
+  // Etapa 5 — cobertura
+  const RT = FLOORS * H;
+  const W = NX * BAY, D = NZ * BAY;
+  addBox(5, 'roof', 0, RT + 0.5, Z0, W + 0.3, 1.0, 0.15, { kind: 'plat' });
+  addBox(5, 'roof', 0, RT + 0.5, -Z0, W + 0.3, 1.0, 0.15, { kind: 'plat' });
+  addBox(5, 'roof', X0, RT + 0.5, 0, 0.15, 1.0, D, { kind: 'plat' });
+  addBox(5, 'roof', -X0, RT + 0.5, 0, 0.15, 1.0, D, { kind: 'plat' });
+  addBox(5, 'roof', 2.5, RT + 1.5, 0, 5, 3, 5, { kind: 'casa' });
+  addBox(5, 'roof', 2.5, RT + 4.0, 0, 4.4, 2, 4.4, { kind: 'reserv' });
+
+  // Etapa 6 — vedação perimetral + esquadrias
+  for (let k = 0; k < FLOORS; k++) {
+    const y0 = k * H, wallH = H - 0.5;
+    const bays = [];
+    for (let i = 0; i < NX; i++) { bays.push([gx(i) + BAY / 2, Z0, 'x']); bays.push([gx(i) + BAY / 2, -Z0, 'x']); }
+    for (let j = 0; j < NZ; j++) { bays.push([X0, gz(j) + BAY / 2, 'z']); bays.push([-X0, gz(j) + BAY / 2, 'z']); }
+    bays.forEach(([cx, cz, ax]) => {
+      const L = BAY - 0.3, sill = k === 0 ? wallH : 1.0;
+      const dims = h => ax === 'x' ? [L, h, 0.15] : [0.15, h, L];
+      addBox(6, 'wall', cx, y0 + sill / 2, cz, ...dims(sill), { kind: 'parede', area: L * sill });
+      if (k > 0) {
+        const gh = wallH - sill;
+        const [a, b, c] = dims(gh);
+        addBox(6, 'glass', cx, y0 + sill + gh / 2, cz, a, b, c, { kind: 'esquadria', area: L * gh });
+      }
+    });
+  }
+
+  // Etapa 7 — instalações (prumadas + ramais)
+  const riserX = gx(2) + 2.5, riserZ = gz(1) + 1.2;
+  addPipe(7, new THREE.Vector3(riserX, -0.5, riserZ), new THREE.Vector3(riserX, RT + 3, riserZ), 0.09, { name: 'Prumada AF-01' });
+  addPipe(7, new THREE.Vector3(riserX - 0.4, -0.5, riserZ), new THREE.Vector3(riserX - 0.4, RT, riserZ), 0.11, { name: 'Prumada AP-01' });
+  for (let k = 0; k < FLOORS; k++) {
+    // ramal correto passa abaixo da viga (fundo da viga = topo - 0,50 m)
+    const misrouted = k === 3;
+    const y = misrouted ? (k + 1) * H - 0.3 : (k + 1) * H - 0.75;
+    addPipe(7, new THREE.Vector3(riserX, y, riserZ), new THREE.Vector3(gx(4) - 1.2, y, riserZ), 0.06,
+      { name: `Ramal AF-${String(k + 1).padStart(2, '0')}`, floor: k + 1 });
+  }
+
+  // Ordenação: por etapa, depois por altura, depois por tipo
+  const kindOrder = { bloco: 0, baldrame: 1, pilar: 2, viga: 3, laje: 4, parede: 5, esquadria: 6 };
+  parts.forEach((p, i) => p.idx = i);
+  parts.sort((a, b) => a.stage - b.stage
+    || (a.stage === 0 ? 0 : Math.floor(a.y / H) - Math.floor(b.y / H))
+    || (kindOrder[a.kind] ?? 9) - (kindOrder[b.kind] ?? 9)
+    || a.idx - b.idx);
+
+  /* ================= INTERFERÊNCIAS (cálculo real por AABB) ================= */
+  const clashes = [];
+  parts.filter(p => p.pipe).forEach(pp => {
+    beams.forEach(b => {
+      const bb = new THREE.Box3().setFromCenterAndSize(b.mesh.position, new THREE.Vector3(b.sx, b.sy, b.sz));
+      if (pp.box.intersectsBox(bb)) {
+        const c = new THREE.Box3().copy(pp.box).intersect(bb).getCenter(new THREE.Vector3());
+        clashes.push({ pipe: pp, beam: b, at: c });
+      }
+    });
+  });
+  clashes.forEach(c => c.pipe.clash = true);
+
+  // Marcadores de interferência
+  const ringGeo = new THREE.TorusGeometry(0.55, 0.06, 8, 32);
+  clashes.forEach(c => {
+    const r = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: '#e03131', depthTest: false, transparent: true }));
+    r.position.copy(c.at); r.renderOrder = 10; r.visible = false; scene.add(r);
+    c.marker = r;
+  });
+
+  /* ================= TEMPO ================= */
+  const TOTAL = 30;
+  const stageWeight = STAGES.map((_, s) => Math.max(45, parts.filter(p => p.stage === s).length));
+  const wsum = stageWeight.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  STAGES.forEach((st, s) => {
+    st.t0 = acc; st.t1 = acc + TOTAL * stageWeight[s] / wsum; acc = st.t1;
+    const list = parts.filter(p => p.stage === s);
+    const span = (st.t1 - st.t0) - 0.5;
+    list.forEach((p, i) => p.t0 = st.t0 + span * (i / Math.max(1, list.length - 1)));
+  });
+  const APPEAR = 0.45;
+
+  // Grua
+  const crane = new THREE.Group();
+  const cMat = mk('#C9922A', { metalness: .3, roughness: .5 });
+  const mast = new THREE.Mesh(new THREE.BoxGeometry(1.2, RT + 10, 1.2), cMat);
+  mast.position.y = (RT + 10) / 2 - 1; crane.add(mast);
+  const jib = new THREE.Mesh(new THREE.BoxGeometry(34, 0.8, 0.8), cMat);
+  jib.position.set(8, RT + 9, 0); crane.add(jib);
+  const cw = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 1.6), mk('#7a6a50'));
+  cw.position.set(-7, RT + 8.6, 0); crane.add(cw);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.6, 1.8), mk('#0B2E6B'));
+  cab.position.set(0, RT + 7.6, 0); crane.add(cab);
+  const hook = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1, 6), mk('#333'));
+  crane.add(hook);
+  crane.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  crane.position.set(gx(0) - 3.5, 0, 0);
+  scene.add(crane);
+  let craneOn = true;
+
+  /* ================= UI ================= */
+  const $ = id => document.getElementById(id);
+  const stagesEl = $('stages');
+  STAGES.forEach((st, s) => {
+    const el = document.createElement('div');
+    el.className = 'scard';
+    const d0 = Math.round(st.t0 / TOTAL * TOTAL_DAYS), d1 = Math.round(st.t1 / TOTAL * TOTAL_DAYS);
+    el.innerHTML = `<div class="n">ETAPA ${st.n}</div><div class="t">${st.t}</div><div class="d">Dias ${d0}–${d1}</div><span class="flag">⚠ ${clashes.filter(c => c.pipe.stage === s).length}</span>`;
+    el.onclick = () => { t = st.t1 - 0.01; playing = false; syncPlay(); };
+    stagesEl.appendChild(el);
+    st.el = el;
+  });
+
+  let t = 0, playing = true, speed = 1, ghost = false;
+  const speeds = [0.5, 1, 2, 4];
+  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function syncPlay() { $('btn-play').textContent = playing ? '❚❚' : '▶'; }
+  $('btn-play').onclick = () => { if (t >= TOTAL) t = 0; playing = !playing; syncPlay(); };
+  $('btn-restart').onclick = () => { t = 0; playing = true; syncPlay(); };
+  $('btn-speed').onclick = () => { speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length]; $('btn-speed').textContent = speed + '×'; };
+  const tl = $('timeline');
+  tl.addEventListener('input', () => { t = tl.value / 1000 * TOTAL; playing = false; syncPlay(); });
+
+  // Corte
+  const clipPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1);
+  $('section-pos').addEventListener('input', e => clipPlane.constant = +e.target.value);
+
+  function setGhost(on) {
+    ghost = on;
+    ghostable.forEach(k => {
+      const m = MAT[k];
+      m.transparent = on || k === 'glass';
+      m.opacity = on ? 0.16 : m.userData.baseOpacity;
+      m.depthWrite = !on;
+      m.needsUpdate = true;
+    });
+    EDGE.opacity = on ? 0.12 : 0.28;
+  }
+
+  function tween(pos, target, ms = 900) {
+    const p0 = camera.position.clone(), t0c = controls.target.clone(), start = performance.now();
+    (function step(now) {
+      const k = Math.min(1, (now - start) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0c, target, e);
+      if (k < 1) requestAnimationFrame(step);
+    })(start);
+  }
+
+  document.querySelectorAll('[data-tool]').forEach(b => b.addEventListener('click', () => {
+    const tool = b.dataset.tool;
+    if (tool === 'rotate') { controls.autoRotate = !controls.autoRotate; b.classList.toggle('on', controls.autoRotate); }
+    if (tool === 'section') {
+      const on = !b.classList.contains('on'); b.classList.toggle('on', on);
+      renderer.clippingPlanes = on ? [clipPlane] : [];
+      $('section-ctrl').classList.toggle('show', on);
+    }
+    if (tool === 'ghost') { setGhost(!ghost); b.classList.toggle('on', ghost); }
+    if (tool === 'crane') { craneOn = !craneOn; b.classList.toggle('on', craneOn); }
+    if (tool === 'top') { controls.autoRotate = false; document.querySelector('[data-tool=rotate]').classList.remove('on'); tween(new THREE.Vector3(0.01, 75, 0.01), new THREE.Vector3(0, 0, 0)); }
+    if (tool === 'reset') tween(HOME.pos, HOME.target);
+  }));
+
+  /* ================= ATUALIZAÇÃO ================= */
+  const ease = x => 1 - Math.pow(1 - x, 3);
+  let lastUI = -1;
+  const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+  const nf1 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+
+  function update() {
+    let conc = 0, aco = 0, laje = 0, ved = 0, n = 0;
+    for (const p of parts) {
+      const m = p.mesh;
+      const k = (t - p.t0) / APPEAR;
+      if (k <= 0) { m.visible = false; continue; }
+      m.visible = true; n++;
+      const e = ease(Math.min(1, k));
+      m.position.y = p.y + (1 - e) * 3.5;
+      const placing = k < 1;
+      m.material = placing ? MAT.active : (p.pipe && p.clash ? MAT.clash : MAT[p.mat]);
+      if (p.mat === 'fund') { conc += p.vol; aco += p.vol * 80; }
+      else if (p.mat === 'estr' || p.mat === 'roof') { conc += p.vol; aco += p.vol * 110; }
+      else if (p.mat === 'laje') { conc += p.vol; aco += p.vol * 85; laje += p.area; }
+      else if (p.mat === 'wall' || p.mat === 'glass') ved += p.area;
+    }
+
+    // Grua: montada da etapa 02 até o fim da cobertura
+    const cOn = craneOn && t >= STAGES[1].t0 - 0.3 && t < STAGES[6].t0 + 0.6;
+    crane.visible = cOn;
+    if (cOn) {
+      crane.rotation.y = Math.sin(t * 0.9) * 0.9;
+      const r = 10 + Math.sin(t * 1.7) * 6;
+      hook.scale.y = 6 + Math.sin(t * 2.3) * 3;
+      hook.position.set(r, RT + 8.6 - hook.scale.y / 2, 0);
+    }
+
+    // Etapa atual
+    let si = STAGES.findIndex(st => t < st.t1); if (si < 0) si = STAGES.length - 1;
+    const st = STAGES[si];
+    const sp = Math.min(1, Math.max(0, (t - st.t0) / (st.t1 - st.t0)));
+
+    // Interferências ativas
+    const active = clashes.filter(c => t >= c.pipe.t0 + APPEAR);
+    active.forEach(c => { c.marker.visible = true; });
+    clashes.filter(c => !active.includes(c)).forEach(c => c.marker.visible = false);
+
+    // UI (throttle leve)
+    const key = Math.round(t * 20);
+    if (key !== lastUI) {
+      lastUI = key;
+      $('stage-now').textContent = `${st.n} · ${st.t}`;
+      $('stage-desc').textContent = st.d;
+      $('stage-bar').style.width = (t >= TOTAL ? 100 : sp * 100) + '%';
+      $('q-conc').textContent = nf1.format(conc) + ' m³';
+      $('q-aco').textContent = nf.format(aco) + ' kg';
+      $('q-laje').textContent = nf.format(laje) + ' m²';
+      $('q-ved').textContent = nf.format(ved) + ' m²';
+      $('q-pecas').textContent = n + ' / ' + parts.length;
+      $('ptime').textContent = `${fmt(t)} / ${fmt(TOTAL)}`;
+      $('stamp-day').textContent = `Dia ${Math.round(t / TOTAL * TOTAL_DAYS)} de ${TOTAL_DAYS}`;
+      if (document.activeElement !== tl) tl.value = Math.round(t / TOTAL * 1000);
+      STAGES.forEach((s2, i) => {
+        s2.el.classList.toggle('active', i === si);
+        s2.el.classList.toggle('done', t >= s2.t1);
+        s2.el.querySelector('.flag').style.display = (t >= s2.t0 && clashes.some(c => c.pipe.stage === i && active.includes(c))) ? 'block' : 'none';
+      });
+      const box = $('clash-box');
+      const sig = active.length;
+      if (box.dataset.sig !== String(sig)) {
+        box.dataset.sig = sig;
+        if (!sig) box.innerHTML = '<div class="ok-note">Nenhuma interferência até esta etapa.</div>';
+        else {
+          box.innerHTML = '<ul class="clash-list">' + active.map((c, i) =>
+            `<li data-i="${i}"><b>⚠ Conflito ${String(i + 1).padStart(2, '0')}</b><br>${c.pipe.name} atravessa a viga ${c.beam.name} no ${c.pipe.floor}º teto.<br><small>Sugestão: rebaixar o ramal 45 cm ou prever furo na viga com aprovação do projetista estrutural.</small></li>`
+          ).join('') + '</ul>';
+          box.querySelectorAll('li').forEach(li => li.onclick = () => {
+            const c = active[+li.dataset.i];
+            controls.autoRotate = false; document.querySelector('[data-tool=rotate]').classList.remove('on');
+            if (!ghost) { setGhost(true); document.querySelector('[data-tool=ghost]').classList.add('on'); }
+            tween(c.at.clone().add(new THREE.Vector3(9, 4, 11)), c.at.clone());
+          });
+        }
+      }
+    }
+  }
+
+  /* ================= LOOP ================= */
+  const tag = $('clash-tag');
+  function resize() {
+    const w = wrap.clientWidth, h = wrap.clientHeight || 460;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    const f = w / h < 1 ? 1.9 : w / h < 1.4 ? 1.35 : 1;
+    HOME.pos.set(46, 34, 52).multiplyScalar(f);
+    if (!resize.done) { camera.position.copy(HOME.pos); resize.done = true; }
+  }
+  new ResizeObserver(resize).observe(wrap);
+  resize();
+
+  const clock = new THREE.Clock();
+  let inView = true;
+  new IntersectionObserver(es => inView = es[0].isIntersecting).observe(wrap);
+
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.1);
+    if (!inView) return;
+    if (playing) { t += dt * speed; if (t >= TOTAL) { t = TOTAL; playing = false; syncPlay(); } }
+    update();
+    controls.update();
+
+    const pulse = 1 + Math.sin(performance.now() / 180) * 0.18;
+    let shown = null;
+    clashes.forEach(c => { if (c.marker.visible) { c.marker.scale.setScalar(pulse); c.marker.quaternion.copy(camera.quaternion); shown = shown || c; } });
+    if (shown) {
+      const v = shown.at.clone().project(camera);
+      tag.style.display = v.z < 1 ? 'block' : 'none';
+      tag.style.left = ((v.x + 1) / 2 * wrap.clientWidth) + 'px';
+      tag.style.top = ((1 - v.y) / 2 * wrap.clientHeight) + 'px';
+      tag.textContent = `⚠ ${shown.pipe.name} × ${shown.beam.name}`;
+    } else tag.style.display = 'none';
+
+    renderer.render(scene, camera);
+  });
+
+  </script>
+  <script src="js/script.js" defer></script>
+</body>
+</html>
