@@ -6,31 +6,34 @@
   <link rel="icon" type="image/png" href="assets/icons/favicon.png">
   <title>Obra 4D | Sequência Construtiva e Interferências | Soares Serviços</title>
   <meta name="description" content="Planejamento 4D de obras: veja a sequência construtiva etapa por etapa, quantitativos acumulados e detecção de interferências entre estrutura e instalações antes de ir para o canteiro.">
-  <meta property="og:title" content="Obra 4D | Soares Serviços">
+  <meta property="og:title" content="Obra 4D | Sequência Construtiva e Interferências | Soares Serviços">
   <meta property="og:description" content="Sequência construtiva 4D e detecção de interferências antes da obra começar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.soaresservicos.com.br/obra-4d.html">
-  <meta property="og:image" content="https://www.soaresservicos.com.br/assets/logo.png">
+  <meta property="og:image" content="https://www.soaresservicos.com.br/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Soares Serviços — Engenharia para obras civis, indústria e mineração">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Soares Serviços">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.soaresservicos.com.br/obra-4d.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.soaresservicos.com.br/" },
+      { "@type": "ListItem", "position": 2, "name": "Obra 4D", "item": "https://www.soaresservicos.com.br/obra-4d.html" }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/shared.css">
-
   <style>
-    .hero4d {
-      padding: 70px 6% 40px;
-      background: radial-gradient(circle at 85% 20%, rgba(201,146,42,.14) 0%, transparent 45%), var(--gradient-navy);
-      color: var(--white);
-    }
-    .hero4d h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(2.3rem, 5vw, 3.8rem);
-      font-weight: 800; line-height: 1.05; max-width: 820px;
-    }
-    .hero4d h1 em { font-style: normal; color: var(--accent); }
-    .hero4d p { max-width: 720px; margin-top: 1rem; font-size: 1.1rem; opacity: .9; }
 
     /* ===== VIEWER ===== */
     .viewer-wrap { padding: 28px 4% 10px; }
@@ -40,9 +43,9 @@
       grid-template-rows: auto 1fr auto;
       background: #f4f1ea;
       border: 1px solid #d9d2c4;
-      border-radius: 18px;
+      border-radius: 2px;
       overflow: hidden;
-      box-shadow: var(--shadow-soft);
+      box-shadow: 10px 10px 0 rgba(11, 46, 107, 0.10);
       min-height: 640px;
     }
     .v-top {
@@ -50,13 +53,13 @@
       display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between;
       padding: .7rem 1rem; border-bottom: 1px solid #ddd5c6; background: #faf8f3;
     }
-    .v-title { font-family: 'Barlow Condensed', sans-serif; color: var(--primary); line-height: 1.1; }
+    .v-title { font-family: var(--mono); color: var(--primary); line-height: 1.1; }
     .v-title b { font-size: 1.35rem; font-weight: 800; letter-spacing: .5px; }
     .v-title small { display: block; font-size: .78rem; letter-spacing: 2px; color: #8a7d66; text-transform: uppercase; }
     .v-tools { display: flex; flex-wrap: wrap; gap: .35rem; }
     .chip {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: .9rem; letter-spacing: .5px;
-      border: 1px solid #cdbfa6; background: #fff; color: #5a4b33; border-radius: 30px;
+      font-family: var(--mono); font-weight: 600; font-size: .9rem; letter-spacing: .5px;
+      border: 1px solid #cdbfa6; background: #fff; color: #5a4b33; border-radius: 2px;
       padding: .3rem .8rem; cursor: pointer; transition: .15s;
     }
     .chip:hover { border-color: var(--accent); }
@@ -67,7 +70,7 @@
     .v-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     .tag-floating {
       position: absolute; pointer-events: none; transform: translate(-50%, -130%);
-      background: #e03131; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      background: #e03131; color: #fff; font-family: var(--mono); font-weight: 600;
       font-size: .85rem; padding: .25rem .6rem; border-radius: 6px; white-space: nowrap; display: none;
       box-shadow: 0 6px 16px rgba(224,49,49,.35);
     }
@@ -76,15 +79,15 @@
       border: 6px solid transparent; border-bottom: 0; border-top-color: #e03131;
     }
     .v-stamp {
-      position: absolute; left: 14px; top: 12px; font-family: 'Barlow Condensed', sans-serif;
-      background: rgba(255,255,255,.85); border: 1px solid #d9d2c4; border-radius: 8px; padding: .45rem .7rem;
+      position: absolute; left: 14px; top: 12px; font-family: var(--mono);
+      background: rgba(255,255,255,.85); border: 1px solid #d9d2c4; border-radius: 2px; padding: .45rem .7rem;
       color: #5a4b33; font-size: .82rem; line-height: 1.25; pointer-events: none;
     }
     .v-stamp b { color: var(--primary); font-size: 1rem; }
     .section-ctrl {
       position: absolute; right: 14px; top: 12px; display: none; align-items: center; gap: .4rem;
-      background: rgba(255,255,255,.9); border: 1px solid #d9d2c4; border-radius: 8px; padding: .35rem .6rem;
-      font-family: 'Barlow Condensed', sans-serif; color: #5a4b33; font-size: .85rem;
+      background: rgba(255,255,255,.9); border: 1px solid #d9d2c4; border-radius: 2px; padding: .35rem .6rem;
+      font-family: var(--mono); color: #5a4b33; font-size: .85rem;
     }
     .section-ctrl.show { display: flex; }
 
@@ -94,22 +97,22 @@
       font-size: .92rem; color: #4a3f2d;
     }
     .side-h {
-      font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 1.5px; font-size: .85rem;
+      font-family: var(--mono); font-weight: 700; letter-spacing: 1.5px; font-size: .85rem;
       color: #8a7d66; text-transform: uppercase; margin: .2rem 0 .5rem; border-bottom: 1px solid #e3dccd; padding-bottom: .3rem;
     }
-    .stage-now { font-family: 'Barlow Condensed', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .stage-now { font-family: var(--mono); font-size: 1.5rem; font-weight: 800; color: var(--primary); line-height: 1.1; }
     .stage-desc { margin: .3rem 0 .7rem; font-size: .88rem; }
     .bar { height: 6px; background: #e8e1d2; border-radius: 6px; overflow: hidden; margin-bottom: 1rem; }
-    .bar i { display: block; height: 100%; width: 0; background: var(--gradient-gold); }
+    .bar i { display: block; height: 100%; width: 0; background: var(--ouro); }
     .kv { display: flex; justify-content: space-between; padding: .3rem 0; border-bottom: 1px dashed #e3dccd; }
-    .kv b { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; color: var(--primary); }
+    .kv b { font-family: var(--mono); font-size: 1.1rem; color: var(--primary); }
     .clash-list { list-style: none; margin-top: .3rem; }
     .clash-list li {
-      background: #fff0f0; border: 1px solid #f3b4b4; border-left: 4px solid #e03131; border-radius: 8px;
+      background: #fff0f0; border: 1px solid #f3b4b4; border-left: 4px solid #e03131; border-radius: 2px;
       padding: .5rem .6rem; margin-bottom: .5rem; font-size: .85rem; cursor: pointer;
     }
-    .clash-list li b { color: #c92a2a; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; }
-    .ok-note { font-size: .85rem; color: #2b8a3e; background: #ebfbee; border: 1px solid #b2f2bb; border-radius: 8px; padding: .5rem .6rem; }
+    .clash-list li b { color: #c92a2a; font-family: var(--mono); font-size: 1rem; }
+    .ok-note { font-size: .85rem; color: #2b8a3e; background: #ebfbee; border: 1px solid #b2f2bb; border-radius: 2px; padding: .5rem .6rem; }
     .legend { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .6rem; font-size: .82rem; margin-top: .3rem; }
     .legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
 
@@ -120,34 +123,25 @@
       font-size: 1rem; cursor: pointer; flex-shrink: 0;
     }
     .pbtn.alt { background: #fff; color: var(--primary); border: 1px solid #cdbfa6; width: 34px; height: 34px; font-size: .85rem; }
-    .ptime { white-space: nowrap; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; color: #5a4b33; min-width: 104px; font-size: .95rem; }
+    .ptime { white-space: nowrap; font-family: var(--mono); font-weight: 600; color: #5a4b33; min-width: 104px; font-size: .95rem; }
     input[type=range] { flex: 1; accent-color: var(--accent); }
-    .speed { font-family: 'Barlow Condensed', sans-serif; }
+    .speed { font-family: var(--mono); }
     .stages { display: flex; gap: .45rem; overflow-x: auto; padding-top: .7rem; scrollbar-width: thin; }
     .scard {
-      flex: 0 0 118px; background: #fff; border: 1px solid #ddd5c6; border-radius: 10px; padding: .45rem .55rem;
+      flex: 0 0 118px; background: #fff; border: 1px solid #ddd5c6; border-radius: 2px; padding: .45rem .55rem;
       cursor: pointer; transition: .15s; position: relative;
     }
     .scard:hover { border-color: var(--accent); }
     .scard.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(201,146,42,.35); }
     .scard.done { background: #fbf6ea; }
-    .scard .n { font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; color: #8a7d66; letter-spacing: 1px; }
-    .scard .t { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--primary); font-size: .98rem; line-height: 1.1; }
+    .scard .n { font-family: var(--mono); font-size: .75rem; color: #8a7d66; letter-spacing: 1px; }
+    .scard .t { font-family: var(--mono); font-weight: 700; color: var(--primary); font-size: .98rem; line-height: 1.1; }
     .scard .d { font-size: .75rem; color: #8a7d66; }
     .scard .flag {
       position: absolute; top: 6px; right: 6px; background: #e03131; color: #fff; font-size: .68rem;
       font-weight: 700; border-radius: 4px; padding: 0 .3rem; display: none;
     }
 
-    /* ===== CONTEÚDO ===== */
-    .info { padding: 60px 6%; }
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
-    .info-card { background: #fff; border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow-soft); border-top: 4px solid var(--accent); }
-    .info-card h3 { font-family: 'Barlow Condensed', sans-serif; color: var(--primary); font-size: 1.4rem; margin-bottom: .4rem; }
-    .cta4d { background: var(--gradient-navy); color: #fff; padding: 60px 6%; text-align: center; }
-    .cta4d h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; }
-    .cta4d p { max-width: 640px; margin: .8rem auto 1.6rem; opacity: .9; }
-    .note { font-size: .82rem; color: #8a7d66; margin-top: .6rem; padding: 0 4%; }
 
     @media (max-width: 900px) {
       .viewer { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 60vh auto auto; min-height: 0; }
@@ -162,26 +156,38 @@
 </head>
 <body>
 
-  <nav>
-    <div class="nav-logo">
-      <a href="index.html"><img src="assets/logo.png" alt="Soares Serviços Consultoria e locação"></a>
-    </div>
+  <nav aria-label="Principal">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/logo-azul.png" alt="Soares Serviços Consultoria e Locação" width="774" height="156">
+    </a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
     <div class="nav-links" id="nav-links">
       <a href="index.html">Início</a>
       <a href="sobre.html">Sobre</a>
       <a href="servicos.html">Serviços</a>
-      <a href="obra-4d.html" class="active">Obra 4D</a>
+      <a href="projetos.html">Projetos</a>
+      <a href="obra-4d.html" class="active" aria-current="page">Obra 4D</a>
       <a href="servicos.html#ead">Cursos EAD</a>
       <a href="contato.html">Contato</a>
+      <a class="nav-cta" href="https://wa.me/5562982736369?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20t%C3%A9cnica%20e%20proposta%20comercial%20junto%20%C3%A0%20Soares%20Servi%C3%A7os." target="_blank" rel="noopener noreferrer">Orçamento</a>
     </div>
   </nav>
 
   <main>
-    <section class="hero4d">
-      <div class="hero-eyebrow">Planejamento 4D · BIM</div>
-      <h1>Encontre a interferência <em>antes</em> do primeiro dia de obra.</h1>
-      <p>Simulamos a sequência construtiva do seu empreendimento etapa por etapa: fundação, estrutura, vedação e instalações. Você vê o cronograma acontecendo, acompanha os quantitativos e identifica conflitos entre projetos ainda no escritório, quando corrigir custa pouco.</p>
+    <section class="hero">
+      <div class="hero-grade">
+        <div>
+          <span class="rotulo">Planejamento 4D · BIM</span>
+          <h1>Encontre a interferência <em>antes</em> do primeiro dia de obra.</h1>
+          <p class="lead">Simulamos a sequência construtiva do seu empreendimento etapa por etapa: fundação, estrutura, vedação e instalações. Você vê o cronograma acontecendo, acompanha os quantitativos e identifica conflitos entre projetos ainda no escritório, quando corrigir custa pouco.</p>
+        </div>
+        <div class="selo" aria-hidden="true">
+          <div><span>Assunto</span>Obra 4D</div>
+          <div><img src="assets/logo-azul.png" alt="" width="774" height="156"></div>
+          <div><span>Atendimento</span>Nacional</div>
+          <div><span>Folha</span>07/06</div>
+        </div>
+      </div>
     </section>
 
     <div class="viewer-wrap">
@@ -254,54 +260,77 @@
       <p class="note">Modelo demonstrativo. Quantitativos são estimativas ilustrativas, não substituem o orçamento do projeto real.</p>
     </div>
 
-    <section class="info">
-      <span class="section-tag">Como funciona</span>
-      <h2 class="section-title">Do projeto ao canteiro, sem surpresa.</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>1. Modelagem</h3>
+    <section class="sec branca" id="como-funciona">
+      <header class="sec-topo">
+        <span class="rotulo">Como funciona</span>
+        <h2>Do projeto ao canteiro, sem <em>surpresa</em>.</h2>
+      </header>
+      <div class="grade c4">
+        <div class="reveal">
+          <span class="cod">Etapa 01</span>
+          <h3>Modelagem</h3>
           <p>Reunimos os projetos (arquitetura, estrutura, hidrossanitário, elétrico, PPCI) em um modelo único e compatibilizado.</p>
         </div>
-        <div class="info-card">
-          <h3>2. Sequência 4D</h3>
+        <div class="reveal">
+          <span class="cod">Etapa 02</span>
+          <h3>Sequência 4D</h3>
           <p>Ligamos cada elemento ao cronograma. A obra é montada na tela na mesma ordem em que será executada no canteiro.</p>
         </div>
-        <div class="info-card">
-          <h3>3. Interferências</h3>
+        <div class="reveal">
+          <span class="cod">Etapa 03</span>
+          <h3>Interferências</h3>
           <p>Cruzamos as disciplinas e apontamos conflitos como tubulação passando por viga, shaft obstruído ou furo não previsto.</p>
         </div>
-        <div class="info-card">
-          <h3>4. Quantitativos</h3>
+        <div class="reveal">
+          <span class="cod">Etapa 04</span>
+          <h3>Quantitativos</h3>
           <p>Concreto, aço, fôrmas e vedação acumulados por etapa para apoiar a compra de materiais e a medição da obra.</p>
         </div>
       </div>
     </section>
 
-    <section class="cta4d">
-      <h2>Quer ver a sua obra assim?</h2>
-      <p>Envie os projetos do seu empreendimento e receba uma análise de compatibilização e a sequência construtiva 4D.</p>
-      <a class="btn-primary" target="_blank" rel="noopener noreferrer"
-         href="https://wa.me/5562982736369?text=Ol%C3%A1%2C%20vi%20a%20simula%C3%A7%C3%A3o%20Obra%204D%20no%20site%20e%20gostaria%20de%20uma%20proposta%20de%20compatibiliza%C3%A7%C3%A3o%20e%20planejamento%204D.">
-        Solicitar proposta
-      </a>
+    <section class="faixa">
+      <div class="faixa-chamada">
+        <div>
+          <h2>Quer ver a sua obra assim?</h2>
+          <p class="lead" style="margin-top:1.2rem;">Envie os projetos do seu empreendimento e receba uma análise de compatibilização e a sequência construtiva 4D.</p>
+        </div>
+        <div class="acoes">
+          <a class="btn claro" target="_blank" rel="noopener noreferrer" href="https://wa.me/5562982736369?text=Ol%C3%A1%2C%20vi%20a%20simula%C3%A7%C3%A3o%20Obra%204D%20no%20site%20e%20gostaria%20de%20uma%20proposta%20de%20compatibiliza%C3%A7%C3%A3o%20e%20planejamento%204D.">Solicitar proposta <span aria-hidden="true">→</span></a>
+          <a class="btn vazado" href="servicos.html#catalogo">Ver serviços</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer-main">
-    <div class="footer-top">
-      <address style="font-style:normal;">
-        <h4 style="font-family:'Barlow Condensed',sans-serif; color:var(--accent);">SOARES SERVIÇOS CONSULTORIA E LOCAÇÃO</h4>
-        <p style="opacity:0.85;">Soares Serviços Consultoria e Locação LTDA</p>
-        <p style="opacity:0.85;">CNPJ 38.570.390/0001-08</p>
+  <footer class="rodape">
+    <div class="rodape-grade">
+      <address>
+        <img src="assets/logo.png" alt="Soares Serviços Consultoria e Locação" width="774" height="156" loading="lazy">
+        <p>Soares Serviços Consultoria e Locação LTDA</p>
+        <p>CNPJ 38.570.390/0001-08</p>
       </address>
-      <div style="display:flex; gap:1.5rem; flex-wrap:wrap;">
-        <a href="https://wa.me/5562982736369" target="_blank" rel="noopener noreferrer" class="footer-link">WhatsApp</a>
-        <a href="mailto:comercial@soaresservicos.com.br" class="footer-link">Comercial</a>
-        <a href="cliente.html" class="footer-link">Área do Cliente</a>
-        <a href="profissional.html" class="footer-link">Área do Profissional</a>
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="cliente.html">Área do Cliente</a></li>
+          <li><a href="profissional.html">Área do Profissional</a></li>
+          <li><a href="privacidade.html">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5562982736369?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20uma%20an%C3%A1lise%20t%C3%A9cnica%20e%20proposta%20comercial%20junto%20%C3%A0%20Soares%20Servi%C3%A7os." target="_blank" rel="noopener noreferrer">WhatsApp +55 62 9 8273-6369</a></li>
+          <li><a href="mailto:comercial@soaresservicos.com.br">comercial@soaresservicos.com.br</a></li>
+          <li><a href="contato.html#formulario">Formulário de contato</a></li>
+        </ul>
       </div>
     </div>
-    <p class="footer-copyright">&copy; 2026 Soares Serviços Consultoria e Locação. Todos os direitos reservados.</p>
+    <p class="rodape-fim">&copy; 2026 Soares Serviços Consultoria e Locação · Todos os direitos reservados</p>
   </footer>
 
   <script type="importmap">
@@ -731,6 +760,7 @@
   });
 
   </script>
+
   <script src="js/script.js" defer></script>
 </body>
 </html>
